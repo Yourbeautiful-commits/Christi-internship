@@ -1,10 +1,17 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { useKeenSlider } from "keen-slider/react";
+import "keen-slider/keen-slider.min.css";
 
 
 const HotCollections = () => {
-  const [collections, setCollections] = useState([])
+  const [collections, setCollections] = useState([]);
+
+  const [sliderRef, instanceRef] = useKeenSlider({
+  loop: true,
+  slides: { perView: 4, spacing: 15 },
+});
 
 useEffect(() => {
   async function fetchCollections() {
@@ -13,6 +20,10 @@ useEffect(() => {
   }
   fetchCollections();
 }, []);
+
+useEffect(() => {
+  instanceRef.current?.update();
+}, [collections])
 
   return (
     <section id="section-collections" className="no-bottom">
@@ -24,8 +35,9 @@ useEffect(() => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
+          <div ref={sliderRef} className="keen-slider">
           {collections.map((collection) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={collection.id}>
+            <div className="keen-slider__slide" key={collection.id}>
               <div className="nft_coll">
                 <div className="nft_wrap">
                   <Link to={`/item-details/${collection.nftId}`}>
@@ -47,6 +59,7 @@ useEffect(() => {
               </div>
             </div>
           ))}
+          </div>
         </div>
       </div>
     </section>
