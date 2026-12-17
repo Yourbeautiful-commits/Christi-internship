@@ -35,6 +35,8 @@ useEffect(() => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
+          <div className="slider-wrapper">
+          <button className="arrow-btn__back" onClick={() => instanceRef.current?.prev()}> <i className="fa fa-angle-left"></i> </button>
           <div ref={sliderRef} className="keen-slider">
           {collections.map((collection) => (
             <div className="keen-slider__slide" key={collection.id}>
@@ -59,6 +61,8 @@ useEffect(() => {
               </div>
             </div>
           ))}
+          </div>
+          <button className="arrow-btn__forward" onClick={() => instanceRef.current?.next()}> <i className="fa fa-angle-right"></i></button>
           </div>
         </div>
       </div>
