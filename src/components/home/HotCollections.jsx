@@ -11,6 +11,15 @@ const HotCollections = () => {
   const [sliderRef, instanceRef] = useKeenSlider({
   loop: true,
   slides: { perView: 4, spacing: 15 },
+  breakpoints: {
+  "(max-width: 1200px)": {
+    slides: { perView: 3, spacing: 15 },
+  }, "(max-width: 900px)": {
+    slides: {perView: 2, spacing: 15 },
+  }, "(max-width: 600px)": {
+    slides: {perView: 1, }
+  }
+},
 });
 
 useEffect(() => {
