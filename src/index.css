@@ -10,3 +10,26 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+.slider-wrapper {
+  position: relative;
+}
+
+.arrow-btn__forward, .arrow-btn__back {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 2px solid lightgrey;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.arrow-btn__forward {
+  right: -20px;
+}
+
+.arrow-btn__back {
+  left: -20px;
+}
