@@ -3,9 +3,11 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
+import HotCollectionSkeleton from "../UI/HotCollectionSkeleton.jsx"
 
 
 const HotCollections = () => {
+  const [loading, setLoading] = useState(true)
   const [collections, setCollections] = useState([]);
 
   const [sliderRef, instanceRef] = useKeenSlider({
@@ -26,13 +28,14 @@ useEffect(() => {
   async function fetchCollections() {
     const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections");
     setCollections(response.data)
+    setLoading(false);
   }
   fetchCollections();
 }, []);
 
 useEffect(() => {
   instanceRef.current?.update();
-}, [collections])
+}, [collections, loading])
 
   return (
     <section id="section-collections" className="no-bottom">
@@ -46,8 +49,8 @@ useEffect(() => {
           </div>
           <div className="slider-wrapper">
           <button className="arrow-btn__back" onClick={() => instanceRef.current?.prev()}> <i className="fa fa-angle-left"></i> </button>
-          <div ref={sliderRef} className="keen-slider">
-          {collections.map((collection) => (
+          <div ref={sliderRef} className="keen-slider">{loading ? (<HotCollectionSkeleton />) : 
+          (collections.map((collection) => (
             <div className="keen-slider__slide" key={collection.id}>
               <div className="nft_coll">
                 <div className="nft_wrap">
@@ -69,7 +72,7 @@ useEffect(() => {
                 </div>
               </div>
             </div>
-          ))}
+          )))}
           </div>
           <button className="arrow-btn__forward" onClick={() => instanceRef.current?.next()}> <i className="fa fa-angle-right"></i></button>
           </div>
