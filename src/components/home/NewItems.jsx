@@ -1,9 +1,24 @@
-import React from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
+import { useKeenSlider } from "keen-slider/react";
+import axios from "axios";
+import Countdown from "../UI/Countdown.jsx"
+
 
 const NewItems = () => {
+  const [loading, setLoading] = useState(true);
+  const [newItems, setNewItems] = useState([]);
+
+  useEffect(() => {
+    async function fetchNewItems() {
+      const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems");
+      console.log(response.data)
+      setNewItems(response.data);
+      setLoading(false);
+    }
+    fetchNewItems();
+  }, []);
+
   return (
     <section id="section-items" className="no-bottom">
       <div className="container">
@@ -14,8 +29,9 @@ const NewItems = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          {new Array(4).fill(0).map((_, index) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={index}>
+          <div>
+         {newItems.map((newItem) => (
+           <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={newItem.id}>
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link
@@ -23,12 +39,13 @@ const NewItems = () => {
                     data-bs-toggle="tooltip"
                     data-bs-placement="top"
                     title="Creator: Monica Lucas"
-                  >
-                    <img className="lazy" src={AuthorImage} alt="" />
+                    >
+                    <img className="lazy" src={newItem.authorImage} alt="" />
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
-                <div className="de_countdown">5h 30m 32s</div>
+              {newItem.expiryDate && <Countdown expiryDate={newItem.expiryDate} />}
+                
 
                 <div className="nft__item_wrap">
                   <div className="nft__item_extra">
@@ -51,7 +68,7 @@ const NewItems = () => {
 
                   <Link to="/item-details">
                     <img
-                      src={nftImage}
+                      src={newItem.nftImage}
                       className="lazy nft__item_preview"
                       alt=""
                     />
@@ -59,17 +76,18 @@ const NewItems = () => {
                 </div>
                 <div className="nft__item_info">
                   <Link to="/item-details">
-                    <h4>Pinky Ocean</h4>
+                    <h4>{newItem.title}</h4>
                   </Link>
-                  <div className="nft__item_price">3.08 ETH</div>
+                  <div className="nft__item_price">{newItem.price} ETH</div>
                   <div className="nft__item_like">
                     <i className="fa fa-heart"></i>
-                    <span>69</span>
+                    <span>{newItem.likes}</span>
                   </div>
                 </div>
               </div>
             </div>
           ))}
+          </div>
         </div>
       </div>
     </section>
@@ -77,3 +95,4 @@ const NewItems = () => {
 };
 
 export default NewItems;
+
