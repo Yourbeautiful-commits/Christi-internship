@@ -33,7 +33,7 @@ const TopSellers = () => {
               {loading ? (<TopSellersSkeleton />) :topSellers.map((topSeller) => (
                 <li key={topSeller.id}>
                   <div className="author_list_pp">
-                    <Link to="/author">
+                    <Link to={`/author/${topSeller.authorId}`}>
                       <img
                         className="lazy pp-author"
                         src={topSeller.authorImage}
@@ -43,7 +43,7 @@ const TopSellers = () => {
                     </Link>
                   </div>
                   <div className="author_list_info">
-                    <Link to="/author">
+                    <Link to={`/author/${topSeller.authorId}`}>
                     <h4>{topSeller.authorName}</h4>
                     </Link>
                     <span>{topSeller.price} ETH</span>
