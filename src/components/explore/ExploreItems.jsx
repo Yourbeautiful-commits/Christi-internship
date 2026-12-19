@@ -9,21 +9,23 @@ const ExploreItems = () => {
   const [exploreItems, setExploreItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(8);
+  const [filter, setFilter] = useState("")
+  
 
 useEffect(() => {
   async function fetchExploreItems() {
-      const response = await axios.get("https://us-central1-nft-cloud-functions.cloudfunctions.net/explore");
+      const response = await axios.get(`https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=${filter}`);
       console.log(response.data);
       setExploreItems(response.data);
       setLoading(false);
 }
 fetchExploreItems()
-}, [])
+}, [filter])
 
   return (
     <>
       <div>
-        <select id="filter-items" defaultValue="">
+        <select value={filter} onChange={(e) => setFilter(e.target.value)} id="filter-items" defaultValue="">
           <option value="">Default</option>
           <option value="price_low_to_high">Price, Low to High</option>
           <option value="price_high_to_low">Price, High to Low</option>
